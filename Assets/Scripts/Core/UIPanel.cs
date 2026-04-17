@@ -9,7 +9,7 @@ namespace UISystem
     {
         [SerializeField] private UIPanelAnimator _animator;
         
-        public CanvasGroup CanvasGroupComponent { get; private set; }
+        [field: SerializeField] public CanvasGroup CanvasGroupComponent { get; private set; }
         
         public UIPanelState State { get; private set; } = UIPanelState.Hidden;
 
@@ -22,8 +22,6 @@ namespace UISystem
 
         protected virtual void Awake()
         {
-            CanvasGroupComponent = GetComponent<CanvasGroup>();
-            
             _animator.SetupInitialState(this);
             SetInteractable(false);
         }
@@ -91,12 +89,18 @@ namespace UISystem
 
         private void SetInteractable(bool interactable)
         {
-            CanvasGroupComponent.blocksRaycasts = interactable;
+            if(CanvasGroupComponent != null)
+                CanvasGroupComponent.blocksRaycasts = interactable;
         }
 
         protected virtual void OnShowStart() { }
         protected virtual void OnShowComplete() { }
         protected virtual void OnHideStart() { }
         protected virtual void OnHideComplete() { }
+
+        private void OnValidate()
+        {
+            CanvasGroupComponent = GetComponent<CanvasGroup>();
+        }
     }
 }

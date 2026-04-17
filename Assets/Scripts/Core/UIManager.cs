@@ -68,7 +68,26 @@ namespace UISystem
             
             Debug.LogWarning("[UIManager] Created default Canvas. Consider creating a Canvas prefab and assigning it in UIManagerSettings.");
         }
-
+        
+        public static T Instantiate<T>(T prefab) where T : UIPanel
+        {
+            EnsureInitialized();
+            
+            var type = typeof(T);
+            
+            if (_prefabs.ContainsKey(type))
+            {
+                Debug.LogWarning($"[UIManager] Prefab of type {type.Name} is already registered. Replacing.");
+            }
+            
+            _prefabs[type] = prefab;
+            
+            var instance = UnityEngine.Object.Instantiate(prefab, _canvasTransform) as T;
+            instance.HideImmediate();
+            
+            return instance;
+        }
+        
         public static void RegisterPrefab<T>(T prefab) where T : UIPanel
         {
             EnsureInitialized();
@@ -108,7 +127,6 @@ namespace UISystem
             }
 
             var instance = UnityEngine.Object.Instantiate(prefab, _canvasTransform) as T;
-            instance.name = type.Name;
             instance.HideImmediate();
             
             return instance;
