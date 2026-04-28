@@ -1,0 +1,3 @@
+[submodule "Assets/Scripts/UIManagement"]
+	path = Assets/Scripts/UIManagement
+	url = https://github.com/SashaVerb/UIManagement.git

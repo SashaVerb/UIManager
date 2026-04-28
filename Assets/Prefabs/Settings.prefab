@@ -106,7 +106,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6f278d997e0ef441aa462c2d5887e18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UISystem.Examples.SettingsPanel
-  _animator: {fileID: 11400000, guid: dd07d2a6665d4984492ab32611e349a3, type: 2}
+  _animator: {fileID: 11400000, guid: a17fd188ab5432048b3c80e9890950f4, type: 2}
+  <CanvasGroupComponent>k__BackingField: {fileID: 4367985984352919008}
   _closeButton: {fileID: 5344918691688894671}
   _volumeSlider: {fileID: 9139103886594915017}
 --- !u!1 &1924157211697190182

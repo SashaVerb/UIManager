@@ -464,9 +464,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab1c26ceb5eeb82449f4c560821a68c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UISystem.Examples.HealthView
-  _interactableWhenVisible: 1
-  _blockRaycastsWhenVisible: 1
-  _animator: {fileID: 11400000, guid: dd07d2a6665d4984492ab32611e349a3, type: 2}
+  _animator: {fileID: 11400000, guid: c55f01acbe071a54e8e3352c10615e0c, type: 2}
+  <CanvasGroupComponent>k__BackingField: {fileID: 863278717429573099}
   _healthSlider: {fileID: 3186815939543067235}
   _healthText: {fileID: 6411023896688796188}
 --- !u!1 &4913138818577126077

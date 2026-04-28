@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UIManagement;
 
 namespace UISystem.Examples
 {
@@ -16,7 +17,7 @@ namespace UISystem.Examples
 
         private async void OnCloseClicked()
         {
-            await UIManager.Hide<SettingsPanel>();
+            await Hide();
         }
 
         private void OnDestroy()

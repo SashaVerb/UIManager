@@ -956,7 +956,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef881aed8402229438de5799b162660a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UISystem.Examples.GameMenu
-  _animator: {fileID: 11400000, guid: 99d5292374e8444468173b4ba6fe349c, type: 2}
+  _animator: {fileID: 11400000, guid: a17fd188ab5432048b3c80e9890950f4, type: 2}
+  <CanvasGroupComponent>k__BackingField: {fileID: 458366170329457139}
   _playButton: {fileID: 1517807063032246692}
   _settingsButton: {fileID: 4800057344823656285}
   _exitButton: {fileID: 1531913369857715862}

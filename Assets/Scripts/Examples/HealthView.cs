@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UIManagement;
 
 namespace UISystem.Examples
 {
@@ -44,9 +45,10 @@ namespace UISystem.Examples
             }
         }
 
-        protected override void OnShowStart()
+        protected override void Awake()
         {
-            UpdateUI();
+            base.Awake();
+            OnShowStarted += UpdateUI;
         }
     }
 }

@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c375892b344e4617bd7064e318a465cc, type: 3}
+  m_Name: CompositeAnimator
+  m_EditorClassIdentifier: UIManagement::UIManagement.CompositeAnimator
+  _animators:
+  - {fileID: 11400000, guid: a17fd188ab5432048b3c80e9890950f4, type: 2}
+  - {fileID: 11400000, guid: 96320954137196e44a2a7c8ac277a037, type: 2}

@@ -1,5 +1,6 @@
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+using UIManagement;
 
 namespace UISystem.Examples
 {
@@ -9,57 +10,58 @@ namespace UISystem.Examples
         [SerializeField] private HealthView _healthViewPrefab;
         [SerializeField] private SettingsPanel _settingsPanelPrefab;
 
-        private void Awake()
-        {
-            UIManager.RegisterPrefab(_gameMenuPrefab);
-            UIManager.RegisterPrefab(_healthViewPrefab);
-            UIManager.RegisterPrefab(_settingsPanelPrefab);
-        }
+        private GameMenu _gameMenu;
+        private HealthView _healthView;
+        private SettingsPanel _settingsPanel;
 
-        private void Start()
+        private async void Start()
         {
-            UIManager.Show<GameMenu>();
-            UIManager.Show<HealthView>();
+            _gameMenu = UIManager.Instantiate(_gameMenuPrefab);
+            _healthView = UIManager.Instantiate(_healthViewPrefab);
+            _settingsPanel = UIManager.Instantiate(_settingsPanelPrefab);
+
+            _gameMenu.SetSettingsPanel(_settingsPanel);
+
+            await _gameMenu.Show();
+            await _healthView.Show();
         }
 
         private async void Update()
         {
             if (Input.GetKeyDown(KeyCode.Escape))
             {
-                if (UIManager.IsVisible<SettingsPanel>())
+                if (_settingsPanel != null && _settingsPanel.IsVisible)
                 {
-                    await UIManager.Hide<SettingsPanel>();
+                    await _settingsPanel.Hide();
                 }
-                else if (UIManager.IsVisible<GameMenu>())
+                else if (_gameMenu != null && _gameMenu.IsVisible)
                 {
-                    await UIManager.Hide<GameMenu>();
+                    await _gameMenu.Hide();
                 }
-                else
+                else if (_gameMenu != null)
                 {
-                    await UIManager.Show<GameMenu>();
+                    await _gameMenu.Show();
                 }
             }
 
             if (Input.GetKeyDown(KeyCode.H))
             {
-                var healthView = UIManager.GetPanel<HealthView>();
-                if (healthView != null)
+                if (_healthView != null)
                 {
-                    if (UIManager.IsVisible<HealthView>())
+                    if (_healthView.IsVisible)
                     {
-                        await UIManager.Hide<HealthView>();
+                        await _healthView.Hide();
                     }
                     else
                     {
-                        await UIManager.Show<HealthView>();
+                        await _healthView.Show();
                     }
                 }
             }
 
             if (Input.GetKeyDown(KeyCode.Space))
             {
-                var healthView = UIManager.GetPanel<HealthView>();
-                healthView?.TakeDamage(10f);
+                _healthView?.TakeDamage(10f);
             }
         }
     }

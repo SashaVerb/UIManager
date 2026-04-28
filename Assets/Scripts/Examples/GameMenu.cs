@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UIManagement;
 
 namespace UISystem.Examples
 {
@@ -9,6 +10,8 @@ namespace UISystem.Examples
         [SerializeField] private Button _settingsButton;
         [SerializeField] private Button _exitButton;
 
+        private SettingsPanel _settingsPanel;
+
         protected override void Awake()
         {
             base.Awake();
@@ -16,26 +19,27 @@ namespace UISystem.Examples
             _playButton?.onClick.AddListener(OnPlayClicked);
             _settingsButton?.onClick.AddListener(OnSettingsClicked);
             _exitButton?.onClick.AddListener(OnExitClicked);
+
+            OnShowCompleted += () => Debug.Log("Game Menu показано!");
+            OnHideCompleted += () => Debug.Log("Game Menu скрыто!");
         }
 
-        protected override void OnShowComplete()
+        public void SetSettingsPanel(SettingsPanel settingsPanel)
         {
-            Debug.Log("Game Menu показано!");
-        }
-
-        protected override void OnHideComplete()
-        {
-            Debug.Log("Game Menu скрыто!");
+            _settingsPanel = settingsPanel;
         }
 
         private async void OnPlayClicked()
         {
-            await UIManager.Hide<GameMenu>();
+            await Hide();
         }
 
         private async void OnSettingsClicked()
         {
-            await UIManager.Show<SettingsPanel>();
+            if (_settingsPanel != null)
+            {
+                await _settingsPanel.Show();
+            }
         }
 
         private void OnExitClicked()
